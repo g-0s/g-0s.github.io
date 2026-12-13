@@ -2,10 +2,196 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>g-0s Binary Component Registry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>g-0s (Good-OS) — Microkernel OS &amp; Signed Binary Registry</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<h1>g-0s Binary Component Registry</h1>
-<p>Signed component manifests and ELF binaries are published under <code>/pkg/</code>.</p>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">g-0s</span>
+      <span>Good-OS</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="active" href="index.html">Home</a>
+      <a href="/docs/">Docs</a>
+      <a href="/docs/comparison.html">Comparison</a>
+      <a href="/docs/architecture.html">Architecture</a>
+      <a href="/docs/roadmap.html">Roadmap</a>
+      <a href="/docs/status.html">Status</a>
+      <a href="#registry">Registry (/pkg/)</a>
+      <a href="https://github.com/g-0s">GitHub</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell no-sidebar">
+  <main class="content">
+    <header class="hero">
+      <p class="overline">g-0s (Good-OS) · Official Organization Portal &amp; Signed Binary Registry</p>
+      <h1>Memory-Safe, Capability-Based, Binary-Composed Rust Microkernel OS</h1>
+      <p class="lead">
+        Built for <strong>sub-second single-repo iteration</strong>, <strong>minimum-joules verification</strong>,
+        <strong>zero runtime kernel heap</strong>, and <strong>universal IOMMU-confined foreign driver &amp;
+        hardware-accelerated app compatibility</strong>. Licensed under <code>AGPL-3.0</code>.
+      </p>
+      <div class="badges">
+        <span class="badge built">BUILT (V1): Real ARM64 HVF EL0 + NVMe + sbm-gfx + 6 Oracles</span>
+        <span class="badge progress">IN PROGRESS: V2 IOMMU / RestrictedEnter &amp; Tier 3b KVM</span>
+        <span class="badge v2">PLANNED (V2): Universal Foreign Drivers &amp; App Layers</span>
+      </div>
+      <div class="kpi-grid" style="margin-top:18px;">
+        <div class="kpi">
+          <div class="kpi-label">Kernel Core</div>
+          <div class="kpi-value">2,782 LOC</div>
+          <div class="kpi-sub">Zero dynamic heap &middot; 16/25 <code>unsafe</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Signed V1 Image</div>
+          <div class="kpi-value">512 KiB</div>
+          <div class="kpi-sub"><code>aarch64</code> (<code>x86_64</code>: 664 KiB) vs 2.5 MiB cap</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Real EL0 Boot-to-UI</div>
+          <div class="kpi-value">37.9 ms</div>
+          <div class="kpi-sub">ARM64 HVF (20/20) &middot; 398 &mu;s NVMe respawn</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Published ELFs (/pkg/)</div>
+          <div class="kpi-value">20 signed</div>
+          <div class="kpi-sub">10 <code>aarch64</code> (486.4 KiB) + 10 <code>x86_64</code> (632.4 KiB)</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" id="docs">
+      <h2><span>HTML Documentation Suite</span></h2>
+      <div class="card-grid">
+        <a class="nav-card" href="/docs/">
+          <h3>Documentation Portal &rarr;</h3>
+          <p>Executive overview, verified V1 snapshot, 5 combined pillars, and 0SFS quickstart.</p>
+        </a>
+        <a class="nav-card" href="/docs/comparison.html">
+          <h3>11-OS Landscape Comparison &rarr;</h3>
+          <p>Matrix &amp; honest breakdown vs Linux, Fuchsia, seL4, Asterinas, Genode, Hubris, Redox, HarmonyOS, ArceOS, Theseus.</p>
+        </a>
+        <a class="nav-card" href="/docs/architecture.html">
+          <h3>Technical Architecture Guide &rarr;</h3>
+          <p>Exact <code>g-0s-abi</code> wire contracts, all 18 syscalls, inline CDT, dual-path IPC, 6-tier pyramid &amp; HIL OTA.</p>
+        </a>
+        <a class="nav-card" href="/docs/roadmap.html">
+          <h3>V1 &rarr; V2 (2027 SOTA) Roadmap &rarr;</h3>
+          <p>Smart Boot Menu V1 anchor, mandatory hardware IOMMU, hybrid foreign driver hosts, and multi-OS app compatibility.</p>
+        </a>
+        <a class="nav-card" href="/docs/status.html">
+          <h3>Live Telemetry &amp; Audit Dashboard &rarr;</h3>
+          <p>Auto-synced LOC, <code>unsafe</code> ratchets, release ELF sizes, and Tier 0–4 verification status.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="stack">
+      <h2><span>System Stack at a Glance</span></h2>
+      <figure class="diagram">
+        <svg viewBox="0 0 880 280" role="img" aria-label="g-0s System Stack Overview">
+          <rect x="20" y="14" width="840" height="54" rx="8" class="svg-box-v2" />
+          <text x="36" y="36" class="svg-v2-txt">OPTIONAL V2 APP LAYERS [IN PROGRESS / V2 · 0 B WHEN UNINSTALLED]</text>
+          <text x="36" y="55" class="svg-sub">compat-linux (Starnix · HVF EL0 verified) · compat-win10 (Wine/DXVK/ntsync) · compat-android (ART/SPSC Binder) · compat-macos / isa</text>
+
+          <rect x="20" y="82" width="412" height="58" rx="8" class="svg-box-built" />
+          <text x="36" y="104" class="svg-built-txt">NATIVE BOOTSTRAP ELFs [BUILT (V1)]</text>
+          <text x="36" y="124" class="svg-sub">g-0s-init · drv-nvme · drv-gop · drv-serial · ui-sbm (sbm-gfx)</text>
+
+          <rect x="448" y="82" width="412" height="58" rx="8" class="svg-box-v2" />
+          <text x="464" y="104" class="svg-v2-txt">FOREIGN DRIVER HOSTS [IN PROGRESS / V2]</text>
+          <text x="464" y="124" class="svg-sub">svc-iommu (ACS) · VmCap Linux/GKI · drv-host-win10 · .dext</text>
+
+          <rect x="20" y="154" width="840" height="54" rx="8" class="svg-box-accent" />
+          <text x="36" y="176" class="svg-accent-txt">g-0s-kernel — ZERO-HEAP RUST MICROKERNEL (2,782 LOC CORE · ZERO FOREIGN OS LOGIC)</text>
+          <text x="36" y="195" class="svg-sub">TTBR0/CR3 W^X · Inline CDT CapTable · 6-Reg DoS-Safe IPC · SPSC Rings · SMMUv3 / VT-d / AMD-Vi / WDAT Leaves</text>
+
+          <rect x="20" y="222" width="840" height="44" rx="8" class="svg-box-alt" />
+          <text x="36" y="248" class="svg-title">SIGNED BOOT &amp; SILICON:</text>
+          <text x="225" y="248" class="svg-sub">UEFI (sbm.efi &#x2192; g-0s-uefi-stub.efi) &#x2192; Ed25519 Signed g-0s.img &#x2192; aarch64 / x86_64 / riscv64</text>
+        </svg>
+        <figcaption>Zero foreign OS logic inside g-0s-kernel; every driver and personality runs isolated behind hardware MMU + V2 IOMMU boundaries.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" id="registry">
+      <h2>
+        <span>Signed Binary Component Registry (<code>/pkg/</code>)</span>
+        <span class="badge built">20 VERIFIED ELFs</span>
+      </h2>
+      <p>
+        Machine-readable index: <a href="pkg/index.json"><code>pkg/index.json</code></a> &middot;
+        Pinned V1 ABI Schema Hash: <code>0xc947561703da694a</code> &middot;
+        Dev Signing Pubkey: <code>ed25519:fdc8347fbb6a8c78&hellip;da457a69173a</code>
+      </p>
+      <div class="matrix-controls">
+        <button type="button" class="filter-btn active" data-arch-filter="all">All (20)</button>
+        <button type="button" class="filter-btn" data-arch-filter="aarch64">aarch64 (10)</button>
+        <button type="button" class="filter-btn" data-arch-filter="x86_64">x86_64 (10)</button>
+        <input id="pkg-search" type="search" placeholder="Filter component (e.g. drv-nvme)..." aria-label="Filter components"
+          style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:13px var(--sans);min-width:220px;">
+      </div>
+      <div class="table-wrap">
+        <table id="pkg-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Arch</th>
+              <th>Version</th>
+              <th class="num">Size</th>
+              <th>SHA-256 Digest</th>
+              <th>Artifacts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-arch="aarch64" data-name="kernel"><td><code>kernel</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">76,336 B <small>(74.5 KiB)</small></td><td><code title="338caf5b5565ac187baf8168a32dc2210c50f84e901758b38f171f1634783f38">338caf5b5565ac18&hellip;34783f38</code></td><td><a href="pkg/aarch64/kernel/0.1.0/kernel.elf">.elf</a> &middot; <a href="pkg/aarch64/kernel/0.1.0/kernel.sig">.sig</a> &middot; <a href="pkg/aarch64/kernel/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="g-0s-init"><td><code>g-0s-init</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">31,104 B <small>(30.4 KiB)</small></td><td><code title="1e30aabc125a15cbd6093176c23316099a08c32f6be77797c69905271f9e6891">1e30aabc125a15cb&hellip;1f9e6891</code></td><td><a href="pkg/aarch64/g-0s-init/0.1.0/g-0s-init.elf">.elf</a> &middot; <a href="pkg/aarch64/g-0s-init/0.1.0/g-0s-init.sig">.sig</a> &middot; <a href="pkg/aarch64/g-0s-init/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="drv-serial"><td><code>drv-serial</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">8,928 B <small>(8.7 KiB)</small></td><td><code title="e390ebf4cf8d34115e67f606810ddb67af030d695e21572cf16131c40bac71a7">e390ebf4cf8d3411&hellip;0bac71a7</code></td><td><a href="pkg/aarch64/drv-serial/0.1.0/drv-serial.elf">.elf</a> &middot; <a href="pkg/aarch64/drv-serial/0.1.0/drv-serial.sig">.sig</a> &middot; <a href="pkg/aarch64/drv-serial/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="drv-gop"><td><code>drv-gop</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">10,784 B <small>(10.5 KiB)</small></td><td><code title="3e3cb866ea0923a889e61bfdb06b5d4d437e5b677e83767fe0873f36f9c87080">3e3cb866ea0923a8&hellip;f9c87080</code></td><td><a href="pkg/aarch64/drv-gop/0.1.0/drv-gop.elf">.elf</a> &middot; <a href="pkg/aarch64/drv-gop/0.1.0/drv-gop.sig">.sig</a> &middot; <a href="pkg/aarch64/drv-gop/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="drv-virtio-blk"><td><code>drv-virtio-blk</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">8,936 B <small>(8.7 KiB)</small></td><td><code title="569ed5cdaa2868dcc03956e9307220c70c7159f7d2075ea71086f26352e94116">569ed5cdaa2868dc&hellip;52e94116</code></td><td><a href="pkg/aarch64/drv-virtio-blk/0.1.0/drv-virtio-blk.elf">.elf</a> &middot; <a href="pkg/aarch64/drv-virtio-blk/0.1.0/drv-virtio-blk.sig">.sig</a> &middot; <a href="pkg/aarch64/drv-virtio-blk/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="drv-nvme"><td><code>drv-nvme</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">17,424 B <small>(17.0 KiB)</small></td><td><code title="91d77eee7253793d27342cc4571f2332ef7563eee3b89f4c9ce9dce4d9ca6d96">91d77eee7253793d&hellip;d9ca6d96</code></td><td><a href="pkg/aarch64/drv-nvme/0.1.0/drv-nvme.elf">.elf</a> &middot; <a href="pkg/aarch64/drv-nvme/0.1.0/drv-nvme.sig">.sig</a> &middot; <a href="pkg/aarch64/drv-nvme/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="drv-xhci"><td><code>drv-xhci</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">8,920 B <small>(8.7 KiB)</small></td><td><code title="c9d189d8668d06532a17d1c3f1feb21e64f451df6723a401ff787735ec20b430">c9d189d8668d0653&hellip;ec20b430</code></td><td><a href="pkg/aarch64/drv-xhci/0.1.0/drv-xhci.elf">.elf</a> &middot; <a href="pkg/aarch64/drv-xhci/0.1.0/drv-xhci.sig">.sig</a> &middot; <a href="pkg/aarch64/drv-xhci/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="svc-usb-core"><td><code>svc-usb-core</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">4,840 B <small>(4.7 KiB)</small></td><td><code title="6d125b7557dc9e944d48aa970b1d8128de9986ceb2da78df75d5c40d21b6041e">6d125b7557dc9e94&hellip;21b6041e</code></td><td><a href="pkg/aarch64/svc-usb-core/0.1.0/svc-usb-core.elf">.elf</a> &middot; <a href="pkg/aarch64/svc-usb-core/0.1.0/svc-usb-core.sig">.sig</a> &middot; <a href="pkg/aarch64/svc-usb-core/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="drv-hid"><td><code>drv-hid</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">8,920 B <small>(8.7 KiB)</small></td><td><code title="240845243cea54932fb51ae9b0b2dfe57ba3483dd10e22b527b5556beccc3562">240845243cea5493&hellip;eccc3562</code></td><td><a href="pkg/aarch64/drv-hid/0.1.0/drv-hid.elf">.elf</a> &middot; <a href="pkg/aarch64/drv-hid/0.1.0/drv-hid.sig">.sig</a> &middot; <a href="pkg/aarch64/drv-hid/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="aarch64" data-name="ui-sbm"><td><code>ui-sbm</code></td><td><span class="badge built">aarch64</span></td><td><code>0.1.0</code></td><td class="num">321,928 B <small>(314.4 KiB)</small></td><td><code title="f0543ddc96ac11c7aa769f5a42b2b53325e9531770bdaff8245d40ed8bf8ac5b">f0543ddc96ac11c7&hellip;8bf8ac5b</code></td><td><a href="pkg/aarch64/ui-sbm/0.1.0/ui-sbm.elf">.elf</a> &middot; <a href="pkg/aarch64/ui-sbm/0.1.0/ui-sbm.sig">.sig</a> &middot; <a href="pkg/aarch64/ui-sbm/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="kernel"><td><code>kernel</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">79,632 B <small>(77.8 KiB)</small></td><td><code title="bb7868b0e634b5c2d6af241f7bcf1bc477e3bfee6925ad97a6b404489b5fc736">bb7868b0e634b5c2&hellip;9b5fc736</code></td><td><a href="pkg/x86_64/kernel/0.1.0/kernel.elf">.elf</a> &middot; <a href="pkg/x86_64/kernel/0.1.0/kernel.sig">.sig</a> &middot; <a href="pkg/x86_64/kernel/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="g-0s-init"><td><code>g-0s-init</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">43,016 B <small>(42.0 KiB)</small></td><td><code title="225e39bd497b46ea9fd5b909a3b172a7a89bd39dd8b021d4ed49f2f51fdea68b">225e39bd497b46ea&hellip;1fdea68b</code></td><td><a href="pkg/x86_64/g-0s-init/0.1.0/g-0s-init.elf">.elf</a> &middot; <a href="pkg/x86_64/g-0s-init/0.1.0/g-0s-init.sig">.sig</a> &middot; <a href="pkg/x86_64/g-0s-init/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="drv-serial"><td><code>drv-serial</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">9,528 B <small>(9.3 KiB)</small></td><td><code title="3ffc012ce52e89d2915654cd0dc1e7c13b2bc8b5d46c33a738810f3a5564b5ab">3ffc012ce52e89d2&hellip;5564b5ab</code></td><td><a href="pkg/x86_64/drv-serial/0.1.0/drv-serial.elf">.elf</a> &middot; <a href="pkg/x86_64/drv-serial/0.1.0/drv-serial.sig">.sig</a> &middot; <a href="pkg/x86_64/drv-serial/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="drv-gop"><td><code>drv-gop</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">11,592 B <small>(11.3 KiB)</small></td><td><code title="c2f4d6f37757f4fcb93ccda220c7d8493cefc1466da63279e99c669664cc003a">c2f4d6f37757f4fc&hellip;64cc003a</code></td><td><a href="pkg/x86_64/drv-gop/0.1.0/drv-gop.elf">.elf</a> &middot; <a href="pkg/x86_64/drv-gop/0.1.0/drv-gop.sig">.sig</a> &middot; <a href="pkg/x86_64/drv-gop/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="drv-virtio-blk"><td><code>drv-virtio-blk</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">9,536 B <small>(9.3 KiB)</small></td><td><code title="41ef95f51e06957698517f32bfaad187b685f3673955c3003c06e4e56c803158">41ef95f51e069576&hellip;6c803158</code></td><td><a href="pkg/x86_64/drv-virtio-blk/0.1.0/drv-virtio-blk.elf">.elf</a> &middot; <a href="pkg/x86_64/drv-virtio-blk/0.1.0/drv-virtio-blk.sig">.sig</a> &middot; <a href="pkg/x86_64/drv-virtio-blk/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="drv-nvme"><td><code>drv-nvme</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">16,920 B <small>(16.5 KiB)</small></td><td><code title="a9c8bd9072de8c691bf2a50f091c0928900616fb4e11dcd6225240687424f497">a9c8bd9072de8c69&hellip;7424f497</code></td><td><a href="pkg/x86_64/drv-nvme/0.1.0/drv-nvme.elf">.elf</a> &middot; <a href="pkg/x86_64/drv-nvme/0.1.0/drv-nvme.sig">.sig</a> &middot; <a href="pkg/x86_64/drv-nvme/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="drv-xhci"><td><code>drv-xhci</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">9,520 B <small>(9.3 KiB)</small></td><td><code title="80742bae674633c42213cc38a25d3decb9827c57e868ba886de4fd534253e363">80742bae674633c4&hellip;4253e363</code></td><td><a href="pkg/x86_64/drv-xhci/0.1.0/drv-xhci.elf">.elf</a> &middot; <a href="pkg/x86_64/drv-xhci/0.1.0/drv-xhci.sig">.sig</a> &middot; <a href="pkg/x86_64/drv-xhci/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="svc-usb-core"><td><code>svc-usb-core</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">5,512 B <small>(5.4 KiB)</small></td><td><code title="60345a159ba8bcebf1374f39d5ba066cd5e05cfa025b205115f89bc6d8520ea3">60345a159ba8bceb&hellip;d8520ea3</code></td><td><a href="pkg/x86_64/svc-usb-core/0.1.0/svc-usb-core.elf">.elf</a> &middot; <a href="pkg/x86_64/svc-usb-core/0.1.0/svc-usb-core.sig">.sig</a> &middot; <a href="pkg/x86_64/svc-usb-core/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="drv-hid"><td><code>drv-hid</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">9,520 B <small>(9.3 KiB)</small></td><td><code title="6011ac613b69d5a9d60bbc09dcb34ad67cf2d3834a4df60cd894807bf5418574">6011ac613b69d5a9&hellip;f5418574</code></td><td><a href="pkg/x86_64/drv-hid/0.1.0/drv-hid.elf">.elf</a> &middot; <a href="pkg/x86_64/drv-hid/0.1.0/drv-hid.sig">.sig</a> &middot; <a href="pkg/x86_64/drv-hid/0.1.0/manifest.json">manifest</a></td></tr><tr data-arch="x86_64" data-name="ui-sbm"><td><code>ui-sbm</code></td><td><span class="badge progress">x86_64</span></td><td><code>0.1.0</code></td><td class="num">452,832 B <small>(442.2 KiB)</small></td><td><code title="a0e6ca8f27317a53dd26ab59d27c4370947bd1243b1e8236c35948036f5b11fe">a0e6ca8f27317a53&hellip;6f5b11fe</code></td><td><a href="pkg/x86_64/ui-sbm/0.1.0/ui-sbm.elf">.elf</a> &middot; <a href="pkg/x86_64/ui-sbm/0.1.0/ui-sbm.sig">.sig</a> &middot; <a href="pkg/x86_64/ui-sbm/0.1.0/manifest.json">manifest</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="repos">
+      <h2><span>All 9 GitHub Repositories</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Purpose</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://github.com/g-0s/docs"><code>g-0s/docs</code></a></td><td>Offline-ready HTML documentation suite, RFC-0001/0002/0003, telemetry &amp; HIL scripts</td><td><span class="badge built">BUILT (V1)</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/kernel"><code>g-0s/kernel</code></a></td><td>Zero-heap capability Rust microkernel (2,782 LOC core) + <code>aarch64</code>/<code>x86_64</code>/<code>riscv64</code> HALs &amp; IOMMU leaves</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/abi"><code>g-0s/abi</code></a></td><td>Frozen <code>#![no_std]</code> ABI wire types, 18 syscalls (v0.2), compile-time FNV-1a schema hash (0 <code>unsafe</code>)</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">v0.2</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/base"><code>g-0s/base</code></a></td><td><code>g-0s-bus</code>, <code>g-0s-init</code>, V1 drivers, <code>ui-sbm</code> (<code>sbm-gfx</code>), plus 6 zero-<code>unsafe</code> V2 host/compat crates</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/sim"><code>g-0s/sim</code></a></td><td>Tier 1 10k-seed DST (V1 + V2 IOMMU/VM/DriverKit) &amp; Tier 2 host in-process OS harness</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/forge"><code>g-0s/forge</code></a></td><td>0SFS binary composer, Ed25519 signer, local registry server, Tier 0–4 runner &amp; <code>g-0s-uefi-stub</code></td><td><span class="badge built">BUILT (V1)</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/oracles"><code>g-0s/oracles</code></a></td><td>Human-locked <code>budgets.toml</code> ratchets, NASA Power-of-10 static linter &amp; ELF verifier</td><td><span class="badge built">BUILT (V1)</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/g-0s.github.io"><code>g-0s/g-0s.github.io</code></a></td><td>Organization portal &amp; static signed binary component registry (<code>/pkg/</code>)</td><td><span class="badge built">BUILT (V1)</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/.github"><code>g-0s/.github</code></a></td><td>Org profile, <code>CONTRIBUTING.md</code> (zero AI attribution), <code>AGPL-3.0</code> license &amp; reusable CI</td><td><span class="badge built">BUILT (V1)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <span><strong>g-0s (Good-OS)</strong> · <a href="https://g-0s.github.io">g-0s.github.io</a> · Licensed under <code>AGPL-3.0</code></span>
+  <span>Serve locally: <code>g-0s-forge serve --root ~/gh/g-0s/g-0s.github.io</code></span>
+</footer>
+
 </body>
 </html>

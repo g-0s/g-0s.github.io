@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>g-0s (Good-OS) — Microkernel OS &amp; Signed Binary Registry</title>
+<title>g-0S — Microkernel OS &amp; Signed Binary Registry</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -12,8 +12,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark">g-0s</span>
-      <span>Good-OS</span>
+      <span class="brand-mark">g-0S</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a class="active" href="index.html">Home</a>
@@ -34,12 +33,11 @@
 <div class="shell no-sidebar">
   <main class="content">
     <header class="hero">
-      <p class="overline">g-0s (Good-OS) · Official Organization Portal &amp; Signed Binary Registry</p>
-      <h1>Memory-Safe, Capability-Based, Binary-Composed Rust Microkernel OS</h1>
+      <p class="overline">g-0S · Official Organization Portal &amp; Signed Binary Registry</p>
+      <h1>Memory-Safe, Capability-Based Rust Microkernel OS</h1>
       <p class="lead">
-        Built for <strong>sub-second single-repo iteration</strong>, <strong>minimum-joules verification</strong>,
-        <strong>zero runtime kernel heap</strong>, and <strong>universal IOMMU-confined foreign driver &amp;
-        hardware-accelerated app compatibility</strong>. Licensed under <code>AGPL-3.0</code>.
+        A memory-safe, capability-based Rust microkernel OS with hardware MMU isolation, signed modular
+        binary composition, and IOMMU-confined foreign driver &amp; application compatibility. Licensed under <code>AGPL-3.0</code>.
       </p>
       <div class="badges">
         <span class="badge built">BUILT (V1): Real ARM64 HVF EL0 + NVMe + sbm-gfx + 6 Oracles</span>
@@ -50,7 +48,7 @@
         <div class="kpi">
           <div class="kpi-label">Kernel Core</div>
           <div class="kpi-value">2,782 LOC</div>
-          <div class="kpi-sub">Zero dynamic heap &middot; 16/25 <code>unsafe</code></div>
+          <div class="kpi-sub">Capability TCB &middot; 16/25 <code>unsafe</code></div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Signed V1 Image</div>
@@ -71,11 +69,11 @@
     </header>
 
     <section class="card" id="docs">
-      <h2><span>HTML Documentation Suite</span></h2>
+      <h2><span>Documentation</span></h2>
       <div class="card-grid">
         <a class="nav-card" href="/docs/">
           <h3>Documentation Portal &rarr;</h3>
-          <p>Executive overview, verified V1 snapshot, 5 combined pillars, and 0SFS quickstart.</p>
+          <p>Executive overview, verified V1 snapshot, core OS pillars, and build &amp; test quickstart.</p>
         </a>
         <a class="nav-card" href="/docs/comparison.html">
           <h3>11-OS Landscape Comparison &rarr;</h3>
@@ -113,7 +111,7 @@
           <text x="464" y="124" class="svg-sub">svc-iommu (ACS) · VmCap Linux/GKI · drv-host-win10 · .dext</text>
 
           <rect x="20" y="154" width="840" height="54" rx="8" class="svg-box-accent" />
-          <text x="36" y="176" class="svg-accent-txt">g-0s-kernel — ZERO-HEAP RUST MICROKERNEL (2,782 LOC CORE · ZERO FOREIGN OS LOGIC)</text>
+          <text x="36" y="176" class="svg-accent-txt">g-0s-kernel — CAPABILITY RUST MICROKERNEL (2,782 LOC CORE · ZERO FOREIGN OS LOGIC)</text>
           <text x="36" y="195" class="svg-sub">TTBR0/CR3 W^X · Inline CDT CapTable · 6-Reg DoS-Safe IPC · SPSC Rings · SMMUv3 / VT-d / AMD-Vi / WDAT Leaves</text>
 
           <rect x="20" y="222" width="840" height="44" rx="8" class="svg-box-alt" />
@@ -172,12 +170,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><a href="https://github.com/g-0s/docs"><code>g-0s/docs</code></a></td><td>Offline-ready HTML documentation suite, RFC-0001/0002/0003, telemetry &amp; HIL scripts</td><td><span class="badge built">BUILT (V1)</span></td></tr>
-            <tr><td><a href="https://github.com/g-0s/kernel"><code>g-0s/kernel</code></a></td><td>Zero-heap capability Rust microkernel (2,782 LOC core) + <code>aarch64</code>/<code>x86_64</code>/<code>riscv64</code> HALs &amp; IOMMU leaves</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/docs"><code>g-0s/docs</code></a></td><td>Documentation suite, RFC-0001/0002/0003, telemetry &amp; HIL scripts</td><td><span class="badge built">BUILT (V1)</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/kernel"><code>g-0s/kernel</code></a></td><td>Capability Rust microkernel (2,782 LOC core) + <code>aarch64</code>/<code>x86_64</code>/<code>riscv64</code> HALs &amp; IOMMU leaves</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
             <tr><td><a href="https://github.com/g-0s/abi"><code>g-0s/abi</code></a></td><td>Frozen <code>#![no_std]</code> ABI wire types, 18 syscalls (v0.2), compile-time FNV-1a schema hash (0 <code>unsafe</code>)</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">v0.2</span></td></tr>
             <tr><td><a href="https://github.com/g-0s/base"><code>g-0s/base</code></a></td><td><code>g-0s-bus</code>, <code>g-0s-init</code>, V1 drivers, <code>ui-sbm</code> (<code>sbm-gfx</code>), plus 6 zero-<code>unsafe</code> V2 host/compat crates</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
             <tr><td><a href="https://github.com/g-0s/sim"><code>g-0s/sim</code></a></td><td>Tier 1 10k-seed DST (V1 + V2 IOMMU/VM/DriverKit) &amp; Tier 2 host in-process OS harness</td><td><span class="badge built">BUILT (V1)</span> <span class="badge progress">V2</span></td></tr>
-            <tr><td><a href="https://github.com/g-0s/forge"><code>g-0s/forge</code></a></td><td>0SFS binary composer, Ed25519 signer, local registry server, Tier 0–4 runner &amp; <code>g-0s-uefi-stub</code></td><td><span class="badge built">BUILT (V1)</span></td></tr>
+            <tr><td><a href="https://github.com/g-0s/forge"><code>g-0s/forge</code></a></td><td>Signed binary image composer, Ed25519 signer, local registry server, Tier 0–4 runner &amp; <code>g-0s-uefi-stub</code></td><td><span class="badge built">BUILT (V1)</span></td></tr>
             <tr><td><a href="https://github.com/g-0s/oracles"><code>g-0s/oracles</code></a></td><td>Human-locked <code>budgets.toml</code> ratchets, NASA Power-of-10 static linter &amp; ELF verifier</td><td><span class="badge built">BUILT (V1)</span></td></tr>
             <tr><td><a href="https://github.com/g-0s/g-0s.github.io"><code>g-0s/g-0s.github.io</code></a></td><td>Organization portal &amp; static signed binary component registry (<code>/pkg/</code>)</td><td><span class="badge built">BUILT (V1)</span></td></tr>
             <tr><td><a href="https://github.com/g-0s/.github"><code>g-0s/.github</code></a></td><td>Org profile, <code>CONTRIBUTING.md</code> (zero AI attribution), <code>AGPL-3.0</code> license &amp; reusable CI</td><td><span class="badge built">BUILT (V1)</span></td></tr>
@@ -189,7 +187,7 @@
 </div>
 
 <footer class="site-footer">
-  <span><strong>g-0s (Good-OS)</strong> · <a href="https://g-0s.github.io">g-0s.github.io</a> · Licensed under <code>AGPL-3.0</code></span>
+  <span><strong>g-0S</strong> · <a href="https://g-0s.github.io">g-0s.github.io</a> · Licensed under <code>AGPL-3.0</code></span>
   <span>Serve locally: <code>g-0s-forge serve --root ~/gh/g-0s/g-0s.github.io</code></span>
 </footer>
 
